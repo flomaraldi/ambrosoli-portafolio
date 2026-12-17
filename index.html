@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ambrosoli, de siempre y para hoy</title>
+<meta name="claude:search" content="Portafolio visual para celular con las cuatro estrategias propuestas para los caramelos duros Ambrosoli: prototipos, piezas de campaña, material de punto de venta y videos. Se navega con el dedo por galerías deslizables con zoom, con una explicación breve de cada estrategia.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Grand+Hotel&family=Nunito+Sans:opsz,wght@6..12,400;6..12,700;6..12,900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff8ef,#1a0d0c);--ink:light-dark(#2a1210,#fbeee2);--soft:light-dark(#6d4a44,#d9bfb4);--card:light-dark(#fff,#2a1715);--red:#c8102e;--gold:#f2b632;--ac:var(--red)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:12px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Nunito Sans",system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
+h1,h2,h3,p{margin:0}
+img{display:block;max-width:100%}
+#bar{position:fixed;top:0;left:0;height:4px;width:0;background:var(--gold);z-index:50}
+.hero{background:var(--red);color:#fff;min-height:100svh;display:grid;grid-template-rows:auto 1fr auto;padding:28px 20px 24px;position:relative;overflow:hidden}
+.hero .logo{font:400 44px/1 "Grand Hotel",cursive;animation:pop .9s ease both}
+.hero .tag{font-weight:700;opacity:.9;margin-top:4px}
+.hero .pic{align-self:center;margin:18px auto;max-width:420px;width:100%;border-radius:22px;box-shadow:0 20px 50px #0006;animation:float 6s ease-in-out infinite, rise 1s .2s ease both}
+.hero h1{font-size:clamp(30px,8vw,48px);line-height:1.05;font-weight:900}
+.hero .lead{margin-top:10px;font-size:17px;max-width:560px}
+.hero .lead b{color:var(--gold)}
+.hint{margin-top:18px;font-size:14px;opacity:.85;display:flex;gap:8px;align-items:center}
+.hint i{width:22px;height:34px;border:2px solid #fff;border-radius:12px;position:relative}
+.hint i::after{content:"";position:absolute;left:50%;top:6px;width:4px;height:8px;margin-left:-2px;background:#fff;border-radius:2px;animation:wheel 1.6s infinite}
+.grid4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:20px;max-width:1000px;margin:0 auto}
+.grid4 a{display:block;text-decoration:none;color:#fff;border-radius:18px;padding:16px 14px;min-height:118px;position:relative;overflow:hidden;transition:transform .25s}
+.grid4 a:active{transform:scale(.96)}
+.grid4 a b{font-size:34px;font-weight:900;line-height:1;display:block}
+.grid4 a span{font-weight:700;font-size:15px;line-height:1.2;display:block;margin-top:6px}
+.grid4 a small{display:block;opacity:.85;font-size:13px;margin-top:4px}
+.sA{--ac:#0c6b48}.sB{--ac:#d9a400}.sC{--ac:#8a6a2b}.sD{--ac:#c8102e}.sV{--ac:#3a1d1a}
+.grid4 a{background:var(--ac)}
+.sB.grid4 a,.grid4 a.sB{color:#2a1210}
+section.st{padding:56px 0 24px;border-top:10px solid var(--ac)}
+.in{padding:0 20px;max-width:1000px;margin:0 auto}
+.kick{display:flex;align-items:center;gap:12px}
+.kick b{background:var(--ac);color:#fff;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-size:28px;font-weight:900;flex:none}
+.sB .kick b{color:#2a1210}
+.kick span{font-weight:700;color:var(--soft);font-size:14px;line-height:1.3}
+h2{font-size:clamp(30px,8vw,44px);line-height:1.05;font-weight:900;margin-top:14px}
+.slog{font:400 clamp(26px,7vw,36px)/1.1 "Grand Hotel",cursive;color:var(--ac);margin-top:8px}
+.sB .slog{color:light-dark(#9a7400,#f2c94c)}
+.desc{margin-top:12px;max-width:62ch;color:var(--soft)}
+.stats{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin-top:20px}
+.stats div{background:var(--card);border-radius:14px;padding:12px 10px;box-shadow:0 2px 10px #0000000f}
+.stats b{display:block;font-size:17px;font-weight:900;color:var(--ac);line-height:1.1}
+.sB .stats b{color:light-dark(#9a7400,#f2c94c)}
+.stats span{display:block;font-size:14px;line-height:1.3;margin-top:6px}
+.spec{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.spec span{border:1.5px solid var(--ac);border-radius:99px;padding:4px 12px;font-size:14px;font-weight:700}
+.rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:20px 20px 10px;scrollbar-width:none;max-width:1000px;margin:0 auto}
+.rail::-webkit-scrollbar{display:none}
+.rail figure{flex:0 0 78%;max-width:380px;margin:0;scroll-snap-align:center;background:var(--card);border-radius:18px;overflow:hidden;box-shadow:0 6px 20px #00000018;cursor:zoom-in;transition:transform .3s}
+.rail figure:active{transform:scale(.97)}
+.rail img{width:100%;aspect-ratio:4/5;object-fit:cover;background:#0001}
+.rail figcaption{padding:10px 12px 12px;font-size:14px;font-weight:700;line-height:1.3}
+.dots{display:flex;justify-content:center;gap:6px;padding-bottom:6px}
+.dots i{width:7px;height:7px;border-radius:99px;background:var(--ac);opacity:.25;transition:all .3s}
+.dots i.on{opacity:1;width:20px}
+.navb{display:flex;justify-content:center;gap:10px;padding:2px 0 8px}
+.navb button{width:44px;height:44px;border-radius:50%;border:0;background:var(--ac);color:#fff;font-size:20px;cursor:pointer}
+.sB .navb button{color:#2a1210}
+.vids{display:grid;gap:14px;margin-top:20px}
+.vid{background:var(--card);border-radius:18px;overflow:hidden;box-shadow:0 6px 20px #00000018}
+.vid .ph{aspect-ratio:9/16;max-height:70vh;width:100%;display:grid;place-items:center;text-align:center;color:#fff;padding:24px;background:linear-gradient(160deg,#c8102e,#8a6a2b 60%,#f2b632);position:relative;overflow:hidden}
+.vid .ph::before{content:"";position:absolute;inset:-40%;background:radial-gradient(circle,#fff3 0 8%,transparent 9%) 0 0/60px 60px;animation:drift 12s linear infinite}
+.vid .ph p{position:relative;font-weight:900;font-size:20px}
+.vid .ph small{display:block;font-weight:400;font-size:14px;margin-top:6px}
+.vid video{width:100%;display:block;max-height:80vh;background:#000}
+.vid h3{padding:12px 14px 2px;font-size:18px}
+.vid p.d{padding:0 14px 14px;color:var(--soft);font-size:14px}
+footer{padding:36px 20px;max-width:1000px;margin:0 auto;font-size:13px;color:var(--soft)}
+footer .logo{font:400 32px/1 "Grand Hotel",cursive;color:var(--red)}
+nav.tab{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);display:flex;gap:4px;background:light-dark(#2a1210ee,#fbeee2ee);padding:6px;border-radius:99px;z-index:40;box-shadow:0 8px 24px #0004;backdrop-filter:blur(6px)}
+nav.tab a{width:48px;height:44px;border-radius:99px;display:grid;place-items:center;color:light-dark(#fff,#2a1210);text-decoration:none;font-weight:900;font-size:17px;transition:all .3s}
+nav.tab a.on{background:var(--ac);color:#fff;width:62px}
+nav.tab a.sB.on{color:#2a1210}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+.rv.vis{opacity:1;transform:none}
+#lb{position:fixed;inset:0;background:#000f;z-index:60;display:none;flex-direction:column}
+#lb.open{display:flex;animation:fade .25s}
+#lbr{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+#lbr::-webkit-scrollbar{display:none}
+#lbr figure{flex:0 0 100%;margin:0;scroll-snap-align:center;overflow:auto;display:grid;place-items:center}
+#lbr img{max-width:100%;max-height:calc(100svh - 120px);object-fit:contain;transition:transform .3s;touch-action:pinch-zoom}
+#lbr figure.z img{max-width:none;max-height:none;width:220%}
+#lbc{color:#fff;padding:10px 60px 18px 16px;font-weight:700;font-size:15px;min-height:56px}
+#lbx{position:absolute;top:12px;right:12px;width:48px;height:48px;border-radius:50%;border:0;background:#fff;color:#000;font-size:24px;z-index:2;cursor:pointer}
+.zh{position:absolute;top:22px;left:16px;color:#fffb;font-size:13px}
+button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@keyframes pop{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:none}}
+@keyframes rise{from{opacity:0;transform:translateY(40px) rotate(-3deg)}to{opacity:1}}
+@keyframes float{50%{translate:0 -10px}}
+@keyframes wheel{to{opacity:0;transform:translateY(12px)}}
+@keyframes drift{to{transform:translate(60px,60px)}}
+@keyframes fade{from{opacity:0}}
+@media(min-width:760px){.stats{grid-template-columns:repeat(3,minmax(0,1fr))}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.rail figure{flex-basis:32%}.vids{grid-template-columns:repeat(3,minmax(0,1fr))}.hero{grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr;column-gap:40px;padding:40px}.hero .top{grid-column:1/-1}.hero .pic{grid-row:2;grid-column:2}.hero .txt{grid-row:2;grid-column:1;align-self:center}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+
+<header class="hero" id="inicio">
+  <div class="top"><div class="logo">Ambrosoli</div><div class="tag">…la vida es dulce · Master Project UAI · Grupo 1</div></div>
+  <img class="pic" src="img/29.jpg" alt="Pieza de campaña con la familia de cajitas metálicas Ambrosoli">
+  <div class="txt">
+    <h1>De siempre y para hoy: 4 estrategias para volver al caramelo duro</h1>
+    <div class="hint"><i></i>Desliza hacia abajo</div>
+  </div>
+</header>
+
+<div class="grid4" id="menu"></div>
+<main id="main"></main>
+
+<section class="st sV" id="videos">
+  <div class="in rv">
+    <div class="kick"><b>▶</b><span>Videos de la campaña</span></div>
+    <h2>Míralo en movimiento</h2>
+    <div class="vids">
+      <div class="vid"><video controls playsinline preload="metadata" poster="vid/v_strong.jpg" src="vid/v_strong.mp4"></video><h3>Mentitas pero Strong</h3><p class="d">Comercial de lanzamiento: la menta de siempre, con un golpe de frío.</p></div>
+      <div class="vid"><video controls playsinline preload="metadata" poster="vid/v_metro.jpg" src="vid/v_metro.mp4"></video><h3>Cajitas metálicas: en el metro</h3><p class="d">Los de siempre, ahora en lata: se abre, se cierra y va contigo.</p></div>
+      <div class="vid"><video controls playsinline preload="metadata" poster="vid/v_bolso.jpg" src="vid/v_bolso.mp4"></video><h3>Cajitas metálicas: en el bolso</h3><p class="d">La dulzura de siempre, donde vayas.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="logo">Ambrosoli</div>
+  <p style="margin-top:8px">Estrategias basadas en la investigación del Grupo 1 (encuesta a 412 personas). Las imágenes son prototipos creados con IA para este proyecto académico; no son material oficial de Carozzi.</p>
+</footer>
+
+<nav class="tab" id="tab" aria-label="Secciones"></nav>
+
+<div id="lb" role="dialog" aria-modal="true" aria-label="Galería">
+  <span class="zh">Doble toque para acercar</span>
+  <button id="lbx" aria-label="Cerrar">×</button>
+  <div id="lbr"></div>
+  <div id="lbc"></div>
+</div>
+
+<script>
+{
+const S=[
+{k:'A',c:'sA',name:'Mentitas pero Strong',short:'Menta fuerte con efecto frío',seg:'Jóvenes de 18 a 27 años · desarrollo de producto',
+slog:'Mentitas, pero Strong: el de siempre, con chispa',
+desc:'Una menta fuerte con efecto frío bajo la submarca Mentitas. Mantiene el azúcar, porque este segmento la prefiere, y compite por intensidad con chocolates y gomitas.',
+stats:[['Qué es','Una menta extra fuerte con efecto frío, con el sabor de siempre de Mentitas.'],['Para quién','Jóvenes que hoy prefieren otros dulces y buscan intensidad.'],['Dónde','En quioscos, almacenes y tiendas de conveniencia, junto al punto de pago.']],
+spec:['Sachet 25 g','$590','Quioscos, almacenes y conveniencia'],
+img:[['A_sachet','Prototipo del sachet Mentitas pero Strong'],['01','Estación de degustación en tienda de conveniencia'],['02','Degustación: la promotora entrega el sachet'],['05_1','Redes: “Probando las nuevas Mentitas pero Strong”'],['05_2','Redes: “El truco para sobrevivir a las clases de las 8 AM”'],['06','Redes: “¿Conocías las nuevas Mentitas pero Strong?”'],['07','Redes: “ASMR de frescor extremo”'],['08','Redes: “Mi infaltable de bolsillo antes de salir”'],['09','Redes: “El frescor que necesito antes de entrenar”'],['10','Pieza de campaña digital']]},
+{k:'B',c:'sB',name:'Línea Ambrosoli Cero Azúcar',short:'Full y Miel, sin sellos',seg:'Full para 28–49 · Miel para 50–70 · desarrollo de producto',
+slog:'El mismo cariño, sin azúcar',
+desc:'Full Cero Azúcar Limón + Vitamina C y Miel Cero Azúcar con Propóleo, endulzados con isomaltitol y sin sellos de advertencia. El posicionamiento: el caramelo de siempre, sin sellos.',
+stats:[['Qué es','Full Limón + Vitamina C y Miel con Propóleo, en versión cero azúcar y sin sellos.'],['Para quién','Adultos que dejaron el caramelo por el azúcar: Full para 28–49 y Miel para 50–70.'],['Dónde','En la caja y la góndola del supermercado, con degustación y prueba a ciegas.']],
+spec:['Stick resellable 10 un. (43 g)','$1.290','Caja y góndola del supermercado'],
+img:[['11','Prototipos de envase de la línea'],['12','Redes: publicación de lanzamiento'],['13','Redes: contenido de creadora'],['14','Redes: el exhibidor visto en el supermercado']]},
+{k:'C',c:'sC',name:'Cajitas metálicas Ambrosoli Clásicos',short:'Los clásicos en lata resellable',seg:'Transversal, con foco en 28–49 · desarrollo de producto por formato',
+slog:'Los de siempre, ahora en lata',
+desc:'Mentitas y Full Limón en una lata metálica resellable, con los caramelos sueltos y sin envoltorio individual. Se cierra, no se rompe en el bolso y se reutiliza.',
+stats:[['Qué es','Los clásicos Mentitas y Full en una lata que se cierra, se lleva en el bolso y se reutiliza.'],['Para quién','Todos los que quieren un envase que no se rompa ni se derrame.'],['Dónde','En la caja del supermercado y en tiendas de conveniencia, con edición de Navidad.']],
+spec:['Lata resellable','Mentitas 28 g · Full 43 g','$1.290','Caja y conveniencia'],
+img:[['C_familia','La familia de cajitas Ambrosoli'],['15_1','Lata Mentitas (lanzamiento)'],['15_2','Lata Full Limón (lanzamiento)'],['16_1','Exploración de la familia: Butter Krem'],['16_2','Exploración de la familia: Miel'],['17_1','Exploración de la familia: Arbolito'],['17_2','Exploración de la familia: Menta Chocolate']]},
+{k:'D',c:'sD',name:'Punto Ambrosoli: tu pausa en la caja',short:'Exhibición donde se decide la compra',seg:'Todos los compradores en el punto de pago · penetración de mercado',
+slog:'Ambrosoli, tu pausa en la caja',
+desc:'Un sistema de exhibidores y comunicación en los puntos de pago que da presencia a A, B y C. Cada canal recibe su exhibidor, su producto y su mensaje. En el supermercado, la marca va sobre 1,10 m, a la altura de la vista del adulto.',
+stats:[['Qué es','Exhibidores y mensajes en el punto de pago para los tres productos nuevos.'],['Para quién','Quien está en la fila y agrega algo dulce a último minuto.'],['Dónde','Torres y mini-dispensadores en caja, autopago, quiosco y almacén, sobre 1,10 m.']],
+spec:['Torres y mini-dispensadores','Quiosco, almacén, conveniencia y supermercado'],
+img:[['18','Mini-dispensador de cajitas junto al lector de tarjetas'],['19','Torre en la cabecera de la caja'],['20','Mini-exhibidor en el mostrador del quiosco'],['21','Exhibidor de mostrador en el almacén'],['22','Exhibidor de la Línea Cero Azúcar en la caja'],['23','Góndola de caramelos con franja Ambrosoli'],['24','Adhesivo de piso “¡Ahora sin azúcar!”'],['25','Torre en el pasillo del supermercado'],['26','Exhibidor en el autopago'],['27','Exhibidor vertical en el pasillo'],['28','Franja en góndola: “Sin sellos, con el sabor de siempre”'],['29','Pieza de la familia en lata'],['30','Microinfluenciadora con la cajita']]}
+];
+const $=s=>document.querySelector(s);
+$('#menu').innerHTML=S.map(s=>`<a class="${s.c} rv" href="#${s.k}"><b>${s.k}</b><span>${s.name}</span><small>${s.short}</small></a>`).join('');
+$('#main').innerHTML=S.map(s=>`<section class="st ${s.c}" id="${s.k}">
+<div class="in rv"><div class="kick"><b>${s.k}</b><span>${s.seg}</span></div>
+<h2>${s.name}</h2><p class="slog">“${s.slog}”</p><p class="desc">${s.desc}</p>
+<div class="stats">${s.stats.map(t=>`<div><b>${t[0]}</b><span>${t[1]}</span></div>`).join('')}</div>
+<div class="spec">${s.spec.map(t=>`<span>${t}</span>`).join('')}</div></div>
+<div class="rail" data-k="${s.k}">${s.img.map((m,i)=>`<figure data-i="${i}"><img loading="lazy" src="img/${m[0]}.jpg" alt="${m[1]}"><figcaption>${m[1]}</figcaption></figure>`).join('')}</div>
+<div class="dots">${s.img.map((m,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div>
+<div class="navb"><button data-d="-1" aria-label="Anterior">‹</button><button data-d="1" aria-label="Siguiente">›</button></div>
+</section>`).join('');
+const T=[['inicio','sD','★'],...S.map(s=>[s.k,s.c,s.k]),['videos','sV','▶']];
+$('#tab').innerHTML=T.map(t=>`<a class="${t[1]}" href="#${t[0]}" aria-label="${t[0]}">${t[2]}</a>`).join('');
+const tabs=[...document.querySelectorAll('#tab a')];
+const secs=T.map(t=>document.getElementById(t[0]));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv,.rail figure').forEach(el=>{if(el.matches('.rail figure'))el.classList.add('rv');io.observe(el)});
+const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const i=secs.indexOf(e.target);tabs.forEach((a,j)=>a.classList.toggle('on',i===j))}}),{rootMargin:'-45% 0px -50% 0px'});
+secs.forEach(s=>so.observe(s));
+addEventListener('scroll',()=>{const h=document.documentElement;$('#bar').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+const idx=r=>Math.round(r.scrollLeft/(r.firstElementChild.offsetWidth+12));
+document.querySelectorAll('.rail').forEach(r=>{
+  const sec=r.closest('section'),dots=[...sec.querySelectorAll('.dots i')];
+  r.addEventListener('scroll',()=>{const i=idx(r);dots.forEach((d,j)=>d.classList.toggle('on',i===j))},{passive:true});
+  sec.querySelectorAll('.navb button').forEach(b=>b.addEventListener('click',()=>{const f=r.children[Math.max(0,Math.min(r.children.length-1,idx(r)+ +b.dataset.d))];r.scrollTo({left:f.offsetLeft-r.offsetLeft-20,behavior:'smooth'})}));
+  r.addEventListener('click',e=>{const f=e.target.closest('figure');if(f)openLb(S.find(s=>s.k===r.dataset.k),+f.dataset.i)});
+});
+const lb=$('#lb'),lbr=$('#lbr'),lbc=$('#lbc');let cur=null;
+function openLb(s,i){cur=s;lbr.innerHTML=s.img.map(m=>`<figure><img src="img/${m[0]}.jpg" alt="${m[1]}"></figure>`).join('');lb.classList.add('open');document.body.style.overflow='hidden';requestAnimationFrame(()=>{lbr.scrollLeft=i*lbr.clientWidth;cap()});$('#lbx').focus()}
+function cap(){if(!cur)return;const i=Math.round(lbr.scrollLeft/lbr.clientWidth);lbc.textContent=`${cur.k} · ${i+1}/${cur.img.length} · ${cur.img[i][1]}`}
+function closeLb(){lb.classList.remove('open');document.body.style.overflow='';cur=null}
+lbr.addEventListener('scroll',cap,{passive:true});
+$('#lbx').addEventListener('click',closeLb);
+let lt=0;lbr.addEventListener('click',e=>{const f=e.target.closest('figure');if(!f)return;const n=Date.now();if(n-lt<320)f.classList.toggle('z');lt=n});
+addEventListener('keydown',e=>{if(!cur)return;if(e.key==='Escape')closeLb();if(e.key==='ArrowRight'||e.key==='ArrowLeft')lbr.scrollBy({left:(e.key==='ArrowRight'?1:-1)*lbr.clientWidth,behavior:'smooth'})});
+}
+</script>
+</body>
+</html>
