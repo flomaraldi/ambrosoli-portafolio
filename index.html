@@ -91,6 +91,7 @@ nav.tab a.sB.on{color:#2a1210}
 #lbc{color:#fff;padding:10px 60px 18px 16px;font-weight:700;font-size:15px;min-height:56px}
 #lbx{position:absolute;top:12px;right:12px;width:48px;height:48px;border-radius:50%;border:0;background:#fff;color:#000;font-size:24px;z-index:2;cursor:pointer}
 .zh{position:absolute;top:22px;left:16px;color:#fffb;font-size:13px}
+#fs{position:fixed;top:12px;right:12px;z-index:45;height:44px;padding:0 14px;border:0;border-radius:99px;background:#fff;color:#c8102e;font:800 14px "Nunito Sans",sans-serif;box-shadow:0 4px 14px #0004;cursor:pointer}
 button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 @keyframes pop{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:none}}
 @keyframes rise{from{opacity:0;transform:translateY(40px) rotate(-3deg)}to{opacity:1}}
@@ -104,6 +105,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
 </head>
 <body>
 <div id="bar"></div>
+<button id="fs" aria-label="Pantalla completa" hidden>⛶ <span>Pantalla completa</span></button>
 
 <header class="hero" id="inicio">
   <div class="top"><div class="logo">Ambrosoli</div><div class="tag">…la vida es dulce · Master Project UAI · Grupo 1</div></div>
@@ -206,6 +208,9 @@ lbr.addEventListener('scroll',cap,{passive:true});
 $('#lbx').addEventListener('click',closeLb);
 let lt=0;lbr.addEventListener('click',e=>{const f=e.target.closest('figure');if(!f)return;const n=Date.now();if(n-lt<320)f.classList.toggle('z');lt=n});
 addEventListener('keydown',e=>{if(!cur)return;if(e.key==='Escape')closeLb();if(e.key==='ArrowRight'||e.key==='ArrowLeft')lbr.scrollBy({left:(e.key==='ArrowRight'?1:-1)*lbr.clientWidth,behavior:'smooth'})});
+const fsb=$('#fs'),de=document.documentElement,rq=de.requestFullscreen||de.webkitRequestFullscreen,fe=()=>document.fullscreenElement||document.webkitFullscreenElement;
+if(rq){fsb.hidden=false;fsb.addEventListener('click',()=>{try{if(fe())(document.exitFullscreen||document.webkitExitFullscreen).call(document);else{const p=rq.call(de);if(p&&p.catch)p.catch(()=>{})}}catch(e){}});
+['fullscreenchange','webkitfullscreenchange'].forEach(ev=>document.addEventListener(ev,()=>{fsb.querySelector('span').textContent=fe()?'Salir':'Pantalla completa'}))}
 }
 </script>
 </body>
