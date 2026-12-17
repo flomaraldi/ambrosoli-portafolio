@@ -92,6 +92,7 @@ nav.tab a.sB.on{color:#2a1210}
 #lbx{position:absolute;top:12px;right:12px;width:48px;height:48px;border-radius:50%;border:0;background:#fff;color:#000;font-size:24px;z-index:2;cursor:pointer}
 .zh{position:absolute;top:22px;left:16px;color:#fffb;font-size:13px}
 #fs{position:fixed;top:12px;right:12px;z-index:45;height:44px;padding:0 14px;border:0;border-radius:99px;background:#fff;color:#c8102e;font:800 14px "Nunito Sans",sans-serif;box-shadow:0 4px 14px #0004;cursor:pointer}
+h2.lg{margin-top:18px}h2.lg img{height:clamp(110px,30vw,170px);width:auto;max-width:100%;object-fit:contain;object-position:left}.sB h2.lg img{height:clamp(170px,46vw,240px)}:root[data-theme=dark] h2.lg img{background:#fff;border-radius:18px;padding:10px}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) h2.lg img{background:#fff;border-radius:18px;padding:10px}}
 button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 @keyframes pop{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:none}}
 @keyframes rise{from{opacity:0;transform:translateY(40px) rotate(-3deg)}to{opacity:1}}
@@ -153,7 +154,7 @@ slog:'Mentitas, pero Strong: las de siempre, ahora con carácter',
 desc:'Una menta fuerte con efecto frío bajo la submarca Mentitas. Mantiene el azúcar, porque este segmento la prefiere, y compite por intensidad con chocolates y gomitas.',
 stats:[['Qué es','Una menta extra fuerte con efecto frío, con el sabor de siempre de Mentitas.'],['Para quién','Jóvenes que hoy prefieren otros dulces y buscan intensidad.'],['Dónde','En quioscos, almacenes y tiendas de conveniencia, junto al punto de pago.']],
 spec:['Sachet 25 g','$590','Quioscos, almacenes y conveniencia'],
-img:[['A_sachet','Prototipo del sachet Mentitas pero Strong'],['01','Estación de degustación en tienda de conveniencia'],['02','Degustación: la promotora entrega el sachet'],['05_1','Redes: “Probando las nuevas Mentitas pero Strong”'],['05_2','Redes: “El truco para sobrevivir a las clases de las 8 AM”'],['06','Redes: “¿Conocías las nuevas Mentitas pero Strong?”'],['07','Redes: “ASMR de frescor extremo”'],['08','Redes: “Mi infaltable de bolsillo antes de salir”'],['09','Redes: “El frescor que necesito antes de entrenar”'],['10','Pieza de campaña digital']]},
+img:[['A_sachet','Prototipo del sachet Mentitas pero Strong'],['10','Pieza de campaña digital'],['09','Redes: “El frescor que necesito antes de entrenar”'],['01','Estación de degustación en tienda de conveniencia'],['02','Degustación: la promotora entrega el sachet'],['05_1','Redes: “Probando las nuevas Mentitas pero Strong”'],['05_2','Redes: “El truco para sobrevivir a las clases de las 8 AM”'],['06','Redes: “¿Conocías las nuevas Mentitas pero Strong?”'],['07','Redes: “ASMR de frescor extremo”'],['08','Redes: “Mi infaltable de bolsillo antes de salir”']]},
 {k:'B',c:'sB',name:'Línea Ambrosoli Cero Azúcar',short:'Full y Miel, sin sellos',seg:'Full para 28–49 · Miel para 50–70 · desarrollo de producto',
 slog:'El mismo cariño, sin azúcar',
 desc:'Full Cero Azúcar Limón + Vitamina C y Miel Cero Azúcar con Propóleo, endulzados con isomaltitol y sin sellos de advertencia. El posicionamiento: el caramelo de siempre, sin sellos.',
@@ -177,7 +178,7 @@ const $=s=>document.querySelector(s);
 $('#menu').innerHTML=S.map(s=>`<a class="${s.c} rv" href="#${s.k}"><b>${s.k}</b><span>${s.name}</span><small>${s.short}</small></a>`).join('');
 $('#main').innerHTML=S.map(s=>`<section class="st ${s.c}" id="${s.k}">
 <div class="in rv"><div class="kick"><b>${s.k}</b><span>${s.seg}</span></div>
-<h2>${s.name}</h2><p class="slog">“${s.slog}”</p><p class="desc">${s.desc}</p>
+<h2 class="lg"><img src="img/logo_${s.k}.png" alt="${s.name}"></h2><p class="slog">“${s.slog}”</p><p class="desc">${s.desc}</p>
 <div class="stats">${s.stats.map(t=>`<div><b>${t[0]}</b><span>${t[1]}</span></div>`).join('')}</div>
 <div class="spec">${s.spec.map(t=>`<span>${t}</span>`).join('')}</div></div>
 <div class="rail" data-k="${s.k}">${s.img.map((m,i)=>`<figure data-i="${i}"><img loading="lazy" src="img/${m[0]}.jpg" alt="${m[1]}"><figcaption>${m[1]}</figcaption></figure>`).join('')}</div>
